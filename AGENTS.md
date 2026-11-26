@@ -43,11 +43,11 @@ python3 -m pelib.cli correct "wiki/MEMORY.md" "改动说明"
 ## 工作模式
 
 1. 任何 wiki 操作前先读 `<wiki_root>/CLAUDE.md` 或 `<wiki_root>/AGENTS.md`。
-2. 回答用户前先 `query` 一遍,看 wiki 是否已有相关页面。
+2. 涉及历史知识时先按索引/关键词 query，再读相关页面；未命中时拆词重试并核对来源。当前任务进度在对应专项维护。
 3. 长期结论先 `capture`,再用 `inbox` + `promote` 进入长期页;不要直接写 `wiki/MEMORY.md`,除非用户明确要求。
 4. 用 `[[ConceptName]]` 这种 wikilink 在不同页面之间建立关联。
 5. 不要把此 wiki 复制到代理私有目录;统一使用中心 `wiki_root`。
 
 ## 当 wiki 没有相关结论时
 
-明确告诉用户"wiki 中没有相关条目,这个回答基于通用知识",并可建议用 `capture` 把结论沉淀下来。
+说明本次检索未命中及依据边界，不能直接断言 Wiki 没有相关知识。必要时用同义词或 rg 搜索，再提出有来源的沉淀候选。

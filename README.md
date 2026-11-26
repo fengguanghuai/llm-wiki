@@ -71,7 +71,7 @@ pel doctor
 <wiki_root>/
 ├── CLAUDE.md           # Claude Code 在该 wiki 内的运行约定
 ├── AGENTS.md           # 通用 AI 代理运行约定
-├── raw/                # 只读原始素材(预留给未来的 sync)
+├── raw/                # 机器转换的原始素材(不手工编辑)
 ├── wiki/
 │   ├── index.md
 │   ├── MEMORY.md       # 提升后的长期结论
@@ -122,7 +122,7 @@ pel doctor
 | Adapter | 数据来源 |
 |---|---|
 | `claude_code` | `~/.claude/projects/*/*.jsonl` |
-| `codex_cli` | `~/.codex/archived_sessions/` |
+| `codex_cli` | `~/.codex/sessions/` 和 `~/.codex/archived_sessions/` |
 | `gemini_cli` | `~/.gemini/tmp/` |
 
 ```bash
@@ -140,3 +140,7 @@ python3 -m unittest discover -s tests -v
 ## License
 
 MIT
+
+## 当前上下文使用边界
+
+Skill 按需加载。先读索引和查询命中页，不在每次任务中全量加载 Wiki；中文长句无命中时拆关键词并核实来源。专项负责实时状态，Wiki 负责可复用知识。doctor 只检查基础路径；sync 只转换会话，不自动提炼知识，也不提供不可变版本快照。当前 CLI 不包含旧 web viewer / audit / obsidian-import 封装，命令以 --help 为准。
